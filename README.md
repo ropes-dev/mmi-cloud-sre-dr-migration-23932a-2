@@ -16,22 +16,14 @@ Apex Asset Management runs a hybrid environment across Azure and on-prem Nutanix
 
 Answer all three questions in [QUESTIONS.md](QUESTIONS.md).
 
-### Question 1 — Terraform (State Management)
+### Question 1 — Terraform (Image Management)
 
-Review the following Terraform remote state backend configuration used by a shared infrastructure team:
+Your team uses Terraform to provision a VM for a DHCP server, but all DHCP setup — package installation, configuration file changes, and service enablement — is done manually after the VM is deployed. The team wants to eliminate these manual steps and is weighing two approaches:
 
-```hcl
-terraform {
-  backend "azurerm" {
-    resource_group_name  = "rg-tfstate"
-    storage_account_name = "tfstateaccount"
-    container_name       = "tfstate"
-    key                  = "dr-infra.tfstate"
-  }
-}
-```
+- **Option A — Stock image + Terraform-managed config:** Terraform deploys a stock OS image and applies all DHCP configuration (package installs, file modifications, service enablement) through version-controlled Terraform code at deploy time.
+- **Option B — Terraform-managed golden image:** Terraform builds and maintains a fully-configured DHCP image. Changes are made to the image definition (also version-controlled), a new image is captured, and all deployments use this pre-baked image.
 
-What operational risk does this configuration introduce for a team where multiple engineers are applying changes, and what is the simplest mitigation?
+Which approach would you recommend, and what are the key trade-offs between them? Consider: configuration drift, build and deploy time, reproducibility, auditability, update propagation, and tooling complexity.
 
 ---
 
