@@ -1,0 +1,19 @@
+{
+  "ASSESSMENT_TYPE": "ALL_WRITTEN",
+  "SKILLS": ["Terraform", "Azure", "Disaster Recovery (DR)"],
+  "SUPPORTED_IN_MEGASTACK": {
+    "Terraform": "NOT_SUPPORTED",
+    "Azure": "NOT_SUPPORTED",
+    "Disaster Recovery (DR)": "NOT_SUPPORTED"
+  },
+  "TASK_TYPE": {
+    "Terraform": "WRITTEN",
+    "Azure": "WRITTEN",
+    "Disaster Recovery (DR)": "WRITTEN"
+  },
+  "RELEVANCE_SCORES": {
+    "Terraform": 9,
+    "Azure": 8,
+    "Disaster Recovery (DR)": 10
+  }
+}
