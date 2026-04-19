@@ -11,7 +11,7 @@ Which approach would you recommend, and what are the key trade-offs between them
 
 **Answer:**
 
-<!-- Add your answer here -->
+<!-- Option B Terraform builds and maintains a fully-configured DHCP image. Changes are made to the image definition (also version-controlled), a new image is captured, and all deployments use this pre-baked image.-->
 
 ---
 
@@ -21,7 +21,7 @@ A backup job for a critical database has been failing silently and is only disco
 
 **Answer:**
 
-<!-- Add your answer here -->
+<!-- Implemented automated backup monitoring with alerting so that backup failure triggers immediate notification instead of being discovered during the DR test-->
 
 ---
 
@@ -31,4 +31,4 @@ During a DR failover test for an Azure-hosted application, the restored VM comes
 
 **Answer:**
 
-<!-- Add your answer here -->
+<!-- First check the Network security group associated with the VM/subnet. like inbound/outbound rules blocking the database port, verify source/ destination IP range after failover. If nsg is correct , then verify routing udr and dns resolution to ensure the vm is pointing to the correct database endpoint. rules blocking the database port 1433 -->
