@@ -25,7 +25,7 @@ Your team uses Terraform to provision a VM for a DHCP server, but all DHCP setup
 
 Which approach would you recommend, and what are the key trade-offs between them? Consider: configuration drift, build and deploy time, reproducibility, auditability, update propagation, and tooling complexity.
 
----
+
 
 ### Question 2 — Disaster Recovery
 

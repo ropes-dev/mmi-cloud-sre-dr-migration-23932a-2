@@ -11,7 +11,7 @@ Which approach would you recommend, and what are the key trade-offs between them
 
 **Answer:**
 
-<!-- Add your answer here -->
+Option B as we can use terrform for small dynamic configuarations
 
 ---
 
@@ -20,8 +20,7 @@ Which approach would you recommend, and what are the key trade-offs between them
 A backup job for a critical database has been failing silently and is only discovered during a DR test. What single change would you make to prevent this from happening again?
 
 **Answer:**
-
-<!-- Add your answer here -->
+Implement backup job mobiotoring with alers and those should be integrated with slack channel
 
 ---
 
@@ -31,4 +30,5 @@ During a DR failover test for an Azure-hosted application, the restored VM comes
 
 **Answer:**
 
-<!-- Add your answer here -->
+First i will check NSG rules that it makes sure DB port accees is allowed in DR or not?
+Next check for subnet or nic for any denial of overrides
