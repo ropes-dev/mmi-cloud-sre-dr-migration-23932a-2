@@ -11,8 +11,7 @@ Which approach would you recommend, and what are the key trade-offs between them
 
 **Answer:**
 
-<!-- Add your answer here -->
-
+- **Option A — Stock image + Terraform-managed config:** Terraform deploys a stock OS image and applies all DHCP configuration (package installs, file modifications, service enablement) through version-controlled Terraform code at deploy time.
 ---
 
 **Question 2 — Disaster Recovery**
@@ -21,7 +20,7 @@ A backup job for a critical database has been failing silently and is only disco
 
 **Answer:**
 
-<!-- Add your answer here -->
+We will be making sure the both main and the DR database are in SYNC and listening to correct EP
 
 ---
 
@@ -31,4 +30,4 @@ During a DR failover test for an Azure-hosted application, the restored VM comes
 
 **Answer:**
 
-<!-- Add your answer here -->
+Security Rules
