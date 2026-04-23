@@ -10,8 +10,14 @@ Your team uses Terraform to provision a VM for a DHCP server, but all DHCP setup
 Which approach would you recommend, and what are the key trade-offs between them? Consider: configuration drift, build and deploy time, reproducibility, auditability, update propagation, and tooling complexity.
 
 **Answer:**
+Option B 
 
-<!-- Add your answer here -->
+Configuration drift - Option B  No drift
+ Build Time vs Deploy Time - Faster Deployments  better for Scale & DR
+ Reproducibility : Fully reproducible
+ Auditability : Image versions + Terraaform = Full Traceability 
+ Controlled, predicatble rollout - Update propagarion
+ Tooling Complexity : Option A is simple and B is more moving parts
 
 ---
 
@@ -21,7 +27,34 @@ A backup job for a critical database has been failing silently and is only disco
 
 **Answer:**
 
-<!-- Add your answer here -->
+Implement automatied monitoring with alerting on backup job failures and sucess validation 
+
+- Configurable alerts 
+Backup job failures, backup job not running on schedule
+Add Post -back up validation checks verify backup integrity or test restore periodically 
+ensure alerts are sent to on call - PagerDuty
+
+
+The core issue  = silent failure
+Fix = visibility +alerting 
+Failure detection /Missed schedules/Early response
+
+Create Action Group 
+
+az monitor action-group create 
+            --name
+            --resource-group
+            --short-name
+            --action 
+
+1. Recovery Services Vault 
+2. Backup policy
+3. Action Groups
+4. Metric Alert
+
+
+
+
 
 ---
 
@@ -31,4 +64,24 @@ During a DR failover test for an Azure-hosted application, the restored VM comes
 
 **Answer:**
 
-<!-- Add your answer here -->
+I'd first check the network security group to ensure the required db port is allowed between the application and db subnets, and that no deny rules are blocking traffic after failover
+
+In DR sceanrios , networking misconfigurations like NSGs or routing mismatches are the most common root cause when connectivity break. 
+
+
+1. Check NSG rules
+az network nsg rule list \
+--resource-group 
+--nsg-name
+--output
+
+2. Check effective NSG on VM
+az network nic list-effective-nsg\
+--name
+--resource-group
+
+3. Test Connectivity 
+az network watcher test-connectivity  \
+--source-resource
+--dest-address
+-dest-port 
