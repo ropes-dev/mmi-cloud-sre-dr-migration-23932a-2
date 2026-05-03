@@ -25,14 +25,18 @@ Your team uses Terraform to provision a VM for a DHCP server, but all DHCP setup
 
 Which approach would you recommend, and what are the key trade-offs between them? Consider: configuration drift, build and deploy time, reproducibility, auditability, update propagation, and tooling complexity.
 
----
+---I recommend option B as it is a fully configured DHCP image and version controlled and if any drift is detected we can rolback to the previous version through rollback and it eliminates the time to enter every configuration manually. It can also be used as a reusable module and stored in reositories.
+
 
 ### Question 2 — Disaster Recovery
 
 A backup job for a critical database has been failing silently and is only discovered during a DR test. What single change would you make to prevent this from happening again?
 
----
+---Take incremental backups instead of a full-backup.
+
 
 ### Question 3 — Azure
 
 During a DR failover test for an Azure-hosted application, the restored VM comes online but the application fails to connect to its database. What Azure networking component would you check first, and what specifically would you look for?
+I would check the Azure Vnets, security groups, and nework connectivity between dataabase and VM.
+
