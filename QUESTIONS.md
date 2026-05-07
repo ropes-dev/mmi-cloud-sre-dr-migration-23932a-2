@@ -11,7 +11,7 @@ Which approach would you recommend, and what are the key trade-offs between them
 
 **Answer:**
 
-<!-- Add your answer here -->
+I would choose Option B. Because Option B comes with builtin image and nothing has to be configured once the DHCP server is deployed by Terraform-managed image. Where in Option A, once the image is provisioned, there's a manual confifuration might be required to update the config to the desired parameters/state. Option B approach is also easy to fall back to the previous state in case of any issues.
 
 ---
 
@@ -21,7 +21,8 @@ A backup job for a critical database has been failing silently and is only disco
 
 **Answer:**
 
-<!-- Add your answer here -->
+Failover the Database to the existing functioning Database and fix the script, perform the DR test
+again. This way we can reduce teh restore time and work on the backup script where the back job is failing.
 
 ---
 
@@ -31,4 +32,4 @@ During a DR failover test for an Azure-hosted application, the restored VM comes
 
 **Answer:**
 
-<!-- Add your answer here -->
+I would the check first that if gateway components are working fine and along with web components status and check DB connectivity.
