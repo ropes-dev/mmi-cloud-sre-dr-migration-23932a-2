@@ -13,7 +13,7 @@ Which approach would you recommend, and what are the key trade-offs between them
 
 <!-- Add your answer here -->
 
----
+---I would recommend Option A — Stock image + Terraform-managed config:** Terraform deploys a stock OS image and applies all DHCP configuration (package installs, file modifications, service enablement) through version-controlled Terraform code at deploy time.
 
 **Question 2 — Disaster Recovery**
 
@@ -23,7 +23,7 @@ A backup job for a critical database has been failing silently and is only disco
 
 <!-- Add your answer here -->
 
----
+---I suggest you for automated backups success or failure monitotoring and immediate alerting for failed backups and then will schedule recovery validation tests and after that i will add dashboard visibility for backup health so as per me these will prevent failures and improves overall recovery features.
 
 **Question 3 — Azure**
 
@@ -31,4 +31,5 @@ During a DR failover test for an Azure-hosted application, the restored VM comes
 
 **Answer:**
 
-<!-- Add your answer here -->
+<!-- Add your answer here -->Initially i will check for NSG configs and if the VM is online and the application is not connecting to DB it means that is blocked network communication.
+So i will verify first inboud and outbound rules from NSG side then need to check the DB port is accessing or not and then will do dns resolution where it's causing issue exactly and also need to check vnet peering connectivity and then right ip assignment after failover.finally i would also verify the application VM is connecting to the DB or where it's causing issue.This is how I follow.
