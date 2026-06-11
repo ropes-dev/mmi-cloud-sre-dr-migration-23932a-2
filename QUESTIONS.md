@@ -11,7 +11,7 @@ Which approach would you recommend, and what are the key trade-offs between them
 
 **Answer:**
 
-<!-- Add your answer here -->
+Terraform deploys a stock OS image and applies all DHCP configuration (package installs, file modifications, service enablement) through version-controlled Terraform code at deploy time
 
 ---
 
@@ -21,7 +21,7 @@ A backup job for a critical database has been failing silently and is only disco
 
 **Answer:**
 
-<!-- Add your answer here -->
+Terraform deploys a stock OS image and applies all DHCP configuration (package installs, file modifications, service enablement) through version-controlled Terraform code at deploy time.
 
 ---
 
@@ -31,4 +31,4 @@ During a DR failover test for an Azure-hosted application, the restored VM comes
 
 **Answer:**
 
-<!-- Add your answer here -->
+Terraform builds and maintains a fully-configured DHCP image. Changes are made to the image definition (also version-controlled), a new image is captured, and all deployments use this pre-baked image.
