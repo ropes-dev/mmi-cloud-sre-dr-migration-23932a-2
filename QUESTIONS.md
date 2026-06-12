@@ -11,7 +11,16 @@ Which approach would you recommend, and what are the key trade-offs between them
 
 **Answer:**
 
-<!-- Add your answer here -->
+Option A
+ Trade offs: 
+ Configurations Drift - low if all configs is managed through terraform and applied consistently
+ Build & deploy - Slower than a golden image because software installation and config occur during deployment 
+ Reproducibility - high, since infrastructure and configuration are version controlled
+ Auditability - excellent, as all changes are visible in Git history and Terraform plans
+ Update Propagation - Simple, update the code and future deployments receive change
+ Tooling Complexity - Lower because there is no need for image building pipelines or image lifecycle management.
+
+ this offers the best balance of maintainability , auditability and operational simplicity.
 
 ---
 
@@ -21,7 +30,7 @@ A backup job for a critical database has been failing silently and is only disco
 
 **Answer:**
 
-<!-- Add your answer here -->
+Implement automated monitoring and alerting for backup failures and stale backups. This ensures backup issues are detected immediately instead of being discovered during DR test.
 
 ---
 
@@ -31,4 +40,4 @@ During a DR failover test for an Azure-hosted application, the restored VM comes
 
 **Answer:**
 
-<!-- Add your answer here -->
+I will first check the NSG( Network Securtiy Group) rules and ensure the restored VM can reach the database on the req port for example like 1433 for SQL server I would look for blocked inbound/outbound traffic, incorrect subnet associations or missing DR network rules 
