@@ -10,8 +10,7 @@ Your team uses Terraform to provision a VM for a DHCP server, but all DHCP setup
 Which approach would you recommend, and what are the key trade-offs between them? Consider: configuration drift, build and deploy time, reproducibility, auditability, update propagation, and tooling complexity.
 
 **Answer:**
-
-<!-- Add your answer here -->
+Terraform deploys a stock OS image and applies all DHCP configuration (package installs, file modifications, service enablement) through version-controlled Terraform code at deploy time.
 
 ---
 
@@ -21,7 +20,9 @@ A backup job for a critical database has been failing silently and is only disco
 
 **Answer:**
 
-<!-- Add your answer here -->
+*i will check the Db logs where it has failed and fix the issue manullay if there is any email alerts i will check and inform to the backup team,
+
+
 
 ---
 
@@ -31,4 +32,4 @@ During a DR failover test for an Azure-hosted application, the restored VM comes
 
 **Answer:**
 
-<!-- Add your answer here -->
+i will check with security group port is open or not using the talent and if there is any subnet whiltlisted the ip i will do it and testing the connection butten the Db and server any serever account locked and password expaired may be caused the issue.
