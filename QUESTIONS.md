@@ -11,8 +11,8 @@ Which approach would you recommend, and what are the key trade-offs between them
 
 **Answer:**
 
-<!-- Add your answer here -->
 
+Option B - Terraform-managed golden image, as it is fully configured and version-controlled we can just change the image version  and deploy it on the VM. This way you can reduce the build time as we don't need to update configuration details through version-controlled terraform code.It will also reduce the complexity.
 ---
 
 **Question 2 — Disaster Recovery**
@@ -21,7 +21,9 @@ A backup job for a critical database has been failing silently and is only disco
 
 **Answer:**
 
-<!-- Add your answer here -->
+In this scenario, 
+1) I will immediately reach out to the Database team and explain them the issue. If they are not able to resolve it then i will point it to backup database.
+2) Will check why the job is failing and compare it with last successful job , fix the issue and move forward.
 
 ---
 
@@ -31,4 +33,7 @@ During a DR failover test for an Azure-hosted application, the restored VM comes
 
 **Answer:**
 
-<!-- Add your answer here -->
+If a application failed to connect to db , i will follow below steps
+1) Will check whether database is up and running and working as expected.
+2) If database connection is working fine then will check whether the  credentials defined in the application for database are correct
+3) I will check for the secrets in Azure Service Principal.
