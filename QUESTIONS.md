@@ -9,9 +9,10 @@ Your team uses Terraform to provision a VM for a DHCP server, but all DHCP setup
 
 Which approach would you recommend, and what are the key trade-offs between them? Consider: configuration drift, build and deploy time, reproducibility, auditability, update propagation, and tooling complexity.
 
-**Answer:**
+**Answer:** Option B
+I would choose Option B because Terraform- Managed Golden Image it follow immutable infrastructure best practices, reduces confirguration drift, improve deployement speed, and ensure every DHCP server is deployed from same tested and versioned image. The tradeoff is additional image build and maintenance complexity but this can be controlled using packer, CI/CD pipelines, automated testing, vulenerability scanning and terraform based deployment.
 
-<!-- Add your answer here -->
+
 
 ---
 
@@ -20,8 +21,9 @@ Which approach would you recommend, and what are the key trade-offs between them
 A backup job for a critical database has been failing silently and is only discovered during a DR test. What single change would you make to prevent this from happening again?
 
 **Answer:**
+Implement automated backup monitoring and alerting, perform regular backup validation and restore testing, and integarate backup job status into centralizes monitoring dashboards. Configure notifications for failed, missed, or incomplete backups and conduct periodic disaster recovery drills to verify recoverability.
 
-<!-- Add your answer here -->
+<
 
 ---
 
@@ -31,4 +33,4 @@ During a DR failover test for an Azure-hosted application, the restored VM comes
 
 **Answer:**
 
-<!-- Add your answer here -->
+I would first check the NSG(Azure Newtwork security Group) rules on the restored VM NIC/subnet and database subnet/private endpoint. Specifically, verify outbound access from the VM to the database on port 1433 and confirm inbound rules/firewall allow the restored VMs IP or subnet. Also check route tables, VNet peering, DNS/Private endpoint resolution, and Azure SQL firewall rules.
