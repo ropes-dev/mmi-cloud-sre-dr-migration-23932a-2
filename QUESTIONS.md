@@ -12,7 +12,7 @@ Which approach would you recommend, and what are the key trade-offs between them
 **Answer:**
 
 <!-- Add your answer here -->
-
+I would go with option B, using terraform managed golden images. For something like DHCP server where the configuration doesn't change frequency and consistency is important. A pre-baked image gives faster deployments and reduces configuration drifts because every VM starts with same validated baseline.Option A is more flexible and easier for a frequent configuration updates, but deployemnt time is longer and there is a risk of differences between environments if something fails during provisions. in most production environments espiciall for critical services, I would prefer the golden image approach for better reproducibility and operation stability. 
 ---
 
 **Question 2 — Disaster Recovery**
@@ -22,6 +22,7 @@ A backup job for a critical database has been failing silently and is only disco
 **Answer:**
 
 <!-- Add your answer here -->
+The single most important change I would make is implementing proactive monitoring and alerting backup success and failure status. A backup is only useful if we know it completed successfully, so I would configure alerts to notify the support team immediately when the backup fails, si skipped, or does not complete within the expected window. That way the issue is identified and fixed in real time instead of being discovered months later during DR test.
 
 ---
 
@@ -32,3 +33,4 @@ During a DR failover test for an Azure-hosted application, the restored VM comes
 **Answer:**
 
 <!-- Add your answer here -->
+I would first check the newtwork security groups (NSG) associated with the application VM subnet and the database subnet. In a DR failover, the VM may come up successfully but required database ports or souce or destination rules might not have been replicated correctly in the recovery environment. I would verify Database endpoints are reachable, the required ports are allowed and the route tables and DNS resolutions are also pointing to correct DR resources.
