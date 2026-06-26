@@ -11,7 +11,10 @@ Which approach would you recommend, and what are the key trade-offs between them
 
 **Answer:**
 
-<!-- Add your answer here -->
+I will select option B, (golden image) becuase  in this case, deployment will be faster as compare to deployement from option a. 
+And it will require less manual work which is also good. 
+
+the only issue it can have is in this case, we need to maintain one more image. but it can be manageable, and faster deployemnt will matter more. 
 
 ---
 
@@ -21,8 +24,8 @@ A backup job for a critical database has been failing silently and is only disco
 
 **Answer:**
 
-<!-- Add your answer here -->
-
+Yes, I have faced similar kind of issue, and we can fix this, by adding the monitoring and proper backup failure alerts system. 
+so whenever there is anything failed, it should create a ticket.so team can take action on urgent basis. 
 ---
 
 **Question 3 — Azure**
@@ -30,5 +33,5 @@ A backup job for a critical database has been failing silently and is only disco
 During a DR failover test for an Azure-hosted application, the restored VM comes online but the application fails to connect to its database. What Azure networking component would you check first, and what specifically would you look for?
 
 **Answer:**
-
-<!-- Add your answer here -->
+There can be multiple issues,but the first thing, I will check is firewall rules correct or not. 
+Those rules shiuld be properly configured. I will check all allowed ports, and all source , all destinations allowed, all subnet rules also need to be checked.  this is important that VM can reach to DB. 
