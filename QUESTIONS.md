@@ -12,7 +12,10 @@ Which approach would you recommend, and what are the key trade-offs between them
 **Answer:**
 
 <!-- Add your answer here -->
-
+recommendation would be 
+where we  an create DHCP server image , install, configure and then we can do the infra changes by  VM creation , DNS recored or other security groups etc., 
+so that it reduces manual post build configuration
+also reduces any othe drift configuratins , can be easy for compliance auditing and its add more consistency to the deployments and futher cahnges 
 ---
 
 **Question 2 — Disaster Recovery**
@@ -21,8 +24,7 @@ A backup job for a critical database has been failing silently and is only disco
 
 **Answer:**
 
-<!-- Add your answer here -->
-
+so in this case we cae create some automated  or pro active health monitoring we usually recoomend evere 45 ,mns monitoiring supppose if we have backup job whwere we cam check the status checks success vs faliure rates , if we have set up monitoring under few toosl like cloud watch alerting system or Azure monitor and then  we send the notifications using SNS service or alertmanager so that we can identify the issues faster and then prevents id there is backend failures and silent backup failures or like any unknown events or any recovery gaps, also we can check critical database that have susscessful backup and should be able to pass the restore capabilities .This wasy we can address the rootcause and be successfulll during the Drtest , by adding the backup failure silently and alterting can be integtrated vis ITSM tools
 ---
 
 **Question 3 — Azure**
@@ -31,4 +33,6 @@ During a DR failover test for an Azure-hosted application, the restored VM comes
 
 **Answer:**
 
-<!-- Add your answer here -->
+I specifically look for subne/NIC 
+what if the tarffic is allowed from the restored application VM subnet, I would verify the restored application weather the VM has the correct inbound/outbound connection that is accesible to the database tier
+Also i would check NSG rule on the appalication VM and dataabse VN subnet/IP and then veriy thode ip range is allowed to communicate with the database on the required port. iF NSG rules were correct will validate teh VNet peering , private DNS resolution and the route tables,as they commonly failes due to network dependancies that are not being able to replicated.
